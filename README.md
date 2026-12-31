@@ -147,7 +147,20 @@ Project Raccoon Enhanced основан на [Project Raccoon](https://github.co
 
 ## Screenshots / Скриншоты
 
-Screenshots will be added here. / Скриншоты будут добавлены позже.
+### Launcher / Лаунчер
+
+![Project Raccoon Enhanced launcher](launcher.jpg)
+
+### Gameplay / Игровой процесс
+
+<p align="center">
+  <img src="gameplay-01.jpg" width="49%" alt="Gameplay with touch controls">
+  <img src="gameplay-02.jpg" width="49%" alt="Gameplay in the police station">
+  <img src="gameplay-03.jpg" width="49%" alt="Police station hall">
+  <img src="gameplay-04.jpg" width="49%" alt="Police station balcony">
+</p>
+
+The HUD shows game FPS and generated frames separately. / HUD отдельно показывает игровые и сгенерированные кадры.
 
 ## Credits / Авторы
 
