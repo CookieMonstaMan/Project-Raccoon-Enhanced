@@ -10,6 +10,7 @@
     <img alt="Graphics DXVK Vulkan" src="https://img.shields.io/badge/Graphics-DXVK%20%2F%20Vulkan-b35c30?style=flat">
     <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-666666?style=flat">
   </p>
+  <p><a href="https://github.com/CookieMonstaMan/Project-Raccoon-Enhanced/releases/tag/v1.0">Download v1.0 / Скачать</a></p>
   <p><a href="#english">English</a> · <a href="#русский">Русский</a> · <a href="#credits--авторы">Credits</a></p>
 </div>
 
@@ -38,7 +39,7 @@ Compatibility and performance depend on the GPU, driver and device. The upstream
 
 ### Getting started
 
-1. Install the launcher APK when a build is available.
+1. Download and install the APK from [Releases](https://github.com/CookieMonstaMan/Project-Raccoon-Enhanced/releases/tag/v1.0).
 2. Open the launcher and select the game folder or ZIP containing `re2.exe`, `re_chunk_000.pak` and the matching game files and patches.
 3. Wait for the import to finish.
 4. Choose the resolution, frame rate and controls, then start the game.
@@ -103,7 +104,7 @@ Project Raccoon Enhanced основан на [Project Raccoon](https://github.co
 
 ### Первый запуск
 
-1. Установите APK лаунчера, когда сборка будет доступна.
+1. Скачайте и установите APK из [Releases](https://github.com/CookieMonstaMan/Project-Raccoon-Enhanced/releases/tag/v1.0).
 2. Выберите папку или ZIP с файлами `re2.exe`, `re_chunk_000.pak` и остальными файлами и патчами той же версии игры.
 3. Дождитесь импорта.
 4. Настройте разрешение, частоту кадров и управление, затем запустите игру.

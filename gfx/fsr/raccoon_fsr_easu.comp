@@ -1,0 +1,27 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D uSrc;
+layout(set = 0, binding = 1, rgba8) writeonly uniform image2D uDst;
+layout(push_constant) uniform Params {
+  uvec4 con0;
+  uvec4 con1;
+  uvec4 con2;
+  uvec4 con3;
+  uvec2 outSize;
+} pc;
+#define A_GPU 1
+#define A_GLSL 1
+#include "ffx_a.h"
+#define FSR_EASU_F 1
+AF4 FsrEasuRF(AF2 p) { return textureGather(uSrc, p, 0); }
+AF4 FsrEasuGF(AF2 p) { return textureGather(uSrc, p, 1); }
+AF4 FsrEasuBF(AF2 p) { return textureGather(uSrc, p, 2); }
+#include "ffx_fsr1.h"
+void main() {
+  uvec2 gid = gl_GlobalInvocationID.xy;
+  if (gid.x >= pc.outSize.x || gid.y >= pc.outSize.y) return;
+  vec3 pix;
+  FsrEasuF(pix, gid, pc.con0, pc.con1, pc.con2, pc.con3);
+  imageStore(uDst, ivec2(gid), vec4(clamp(pix, 0.0, 1.0), 1.0));
+}

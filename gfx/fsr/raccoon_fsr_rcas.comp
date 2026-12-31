@@ -1,0 +1,27 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D uSrc;
+layout(set = 0, binding = 1, rgba8) readonly uniform image2D uEasu;
+layout(set = 0, binding = 2, rgba8) writeonly uniform image2D uDst;
+layout(push_constant) uniform Params {
+  uvec4 con;
+  uvec2 size;
+} pc;
+#define A_GPU 1
+#define A_GLSL 1
+#include "ffx_a.h"
+#define FSR_RCAS_F 1
+AF4 FsrRcasLoadF(ivec2 p) {
+  ivec2 q = clamp(p, ivec2(0), ivec2(pc.size) - ivec2(1));
+  return imageLoad(uEasu, q);
+}
+void FsrRcasInputF(inout float r, inout float g, inout float b) { }
+#include "ffx_fsr1.h"
+void main() {
+  uvec2 gid = gl_GlobalInvocationID.xy;
+  if (gid.x >= pc.size.x || gid.y >= pc.size.y) return;
+  float r, g, b;
+  FsrRcasF(r, g, b, gid, pc.con);
+  imageStore(uDst, ivec2(gid), vec4(clamp(vec3(r, g, b), 0.0, 1.0), 1.0));
+}
